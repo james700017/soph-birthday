@@ -1,0 +1,1911 @@
+--bg-mid: #140826;
+      --bg-card: rgba(18, 10, 34, 0.78);
+      --amber: #ffae2b;<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HAPPY BIRTHDAY SOPH • 22 DEC • MAIN STAGE</title>
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & RESET
+       ========================================================================== */
+    :root {
+      --bg-deep: #090512;
+      --gold: #ffd86b;
+      --magenta: #ff2e93;
+      --cyan: #2cf2ff;
+      --velvet-1: #3b071e;
+      --velvet-2: #1c0310;
+      --text-main: #fff9f0;
+      --text-muted: #c7b8d9;
+      --border-glow: rgba(255, 216, 107, 0.28);
+      --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      font-family: var(--font-display);
+      overflow-x: hidden;
+      touch-action: manipulation;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background:
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(255, 46, 147, 0.16), transparent 65%),
+        radial-gradient(ellipse 70% 60% at 50% 100%, rgba(255, 174, 43, 0.14), transparent 70%),
+        radial-gradient(circle at 50% 40%, var(--bg-mid) 0%, var(--bg-deep) 75%);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* ==========================================================================
+       2. VOLUMETRIC STAGE SPOTLIGHTS & ATMOSPHERE
+       ========================================================================== */
+    .stage-lights {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .spotlight {
+      position: absolute;
+      top: -12%;
+      width: 52vw;
+      max-width: 420px;
+      height: 125vh;
+      transform-origin: top center;
+      mix-blend-mode: screen;
+      filter: blur(18px);
+      opacity: 0.32;
+      will-change: transform;
+    }
+
+    .spotlight--amber {
+      left: 8%;
+      background: linear-gradient(180deg, rgba(255, 174, 43, 0.55) 0%, rgba(255, 174, 43, 0.12) 55%, transparent 90%);
+      clip-path: polygon(45% 0%, 55% 0%, 100% 100%, 0% 100%);
+      animation: sweepLeft 9.5s ease-in-out infinite alternate;
+    }
+
+    .spotlight--magenta {
+      right: 8%;
+      background: linear-gradient(180deg, rgba(255, 46, 147, 0.52) 0%, rgba(255, 46, 147, 0.12) 55%, transparent 90%);
+      clip-path: polygon(45% 0%, 55% 0%, 100% 100%, 0% 100%);
+      animation: sweepRight 11s ease-in-out infinite alternate;
+    }
+
+    .spotlight--gold {
+      left: 50%;
+      margin-left: -26vw;
+      background: linear-gradient(180deg, rgba(255, 216, 107, 0.35) 0%, rgba(44, 242, 255, 0.08) 55%, transparent 88%);
+      clip-path: polygon(46% 0%, 54% 0%, 92% 100%, 8% 100%);
+      animation: sweepCenter 13s ease-in-out infinite alternate;
+    }
+
+    @keyframes sweepLeft {
+      0% { transform: rotate(-22deg); opacity: 0.24; }
+      50% { opacity: 0.38; }
+      100% { transform: rotate(16deg); opacity: 0.28; }
+    }
+
+    @keyframes sweepRight {
+      0% { transform: rotate(20deg); opacity: 0.26; }
+      50% { opacity: 0.36; }
+      100% { transform: rotate(-18deg); opacity: 0.22; }
+    }
+
+    @keyframes sweepCenter {
+      0% { transform: rotate(-10deg) scaleX(0.95); }
+      100% { transform: rotate(10deg) scaleX(1.08); }
+    }
+
+    /* Subtle stage truss framing at top */
+    .stage-truss {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 18px;
+      z-index: 4;
+      pointer-events: none;
+      background:
+        repeating-linear-gradient(
+          60deg,
+          rgba(255, 216, 107, 0.16) 0px,
+          rgba(255, 216, 107, 0.16) 2px,
+          transparent 2px,
+          transparent 14px
+        ),
+        repeating-linear-gradient(
+          -60deg,
+          rgba(255, 216, 107, 0.16) 0px,
+          rgba(255, 216, 107, 0.16) 2px,
+          transparent 2px,
+          transparent 14px
+        );
+      border-bottom: 2px solid rgba(255, 216, 107, 0.25);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.7);
+    }
+
+    /* Swaying Fairy Lights & Bunting */
+    .fairy-lights-wrap {
+      position: fixed;
+      top: 12px;
+      left: 0;
+      width: 100%;
+      height: 76px;
+      z-index: 5;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .fairy-svg {
+      width: 106%;
+      margin-left: -3%;
+      height: 100%;
+      transform-origin: top center;
+      animation: buntingSway 6.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes buntingSway {
+      0% { transform: rotate(-0.9deg) translateY(0px); }
+      100% { transform: rotate(0.9deg) translateY(2px); }
+    }
+
+    .bulb {
+      animation: bulbTwinkle 2.6s ease-in-out infinite alternate;
+    }
+    .bulb:nth-child(2n) { animation-delay: 0.7s; animation-duration: 3.1s; }
+    .bulb:nth-child(3n) { animation-delay: 1.4s; animation-duration: 2.3s; }
+
+    @keyframes bulbTwinkle {
+      0% { opacity: 0.65; }
+      100% { opacity: 1; }
+    }
+
+    /* ==========================================================================
+       3. FULL-SCREEN FX CANVAS (CONFETTI & PYROTECHNICS)
+       ========================================================================== */
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    /* ==========================================================================
+       4. GRAND CURTAIN & VIP PASS OVERLAY
+       ========================================================================== */
+    .curtain-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      transition: visibility 0.1s linear 1.2s;
+    }
+
+    .curtain-stage.is-open {
+      pointer-events: none;
+      visibility: hidden;
+    }
+
+    .curtain {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 51%;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(0, 0, 0, 0.45) 0px,
+          rgba(95, 12, 46, 0.2) 18px,
+          rgba(165, 22, 76, 0.18) 34px,
+          rgba(0, 0, 0, 0.5) 54px
+        ),
+        linear-gradient(180deg, #3a061c 0%, #1d0311 55%, #0e0209 100%);
+      box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.85);
+      transition: transform 1.15s cubic-bezier(0.76, 0, 0.24, 1);
+      will-change: transform;
+    }
+
+    .curtain--left {
+      left: 0;
+      border-right: 3px solid rgba(255, 216, 107, 0.35);
+    }
+
+    .curtain--right {
+      right: 0;
+      border-left: 3px solid rgba(255, 216, 107, 0.35);
+    }
+
+    .curtain-stage.is-open .curtain--left {
+      transform: translateX(-105%);
+    }
+
+    .curtain-stage.is-open .curtain--right {
+      transform: translateX(105%);
+    }
+
+    /* Tactile Laminated VIP Backstage Pass */
+    .vip-pass-wrap {
+      position: relative;
+      z-index: 52;
+      width: 100%;
+      max-width: 330px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: opacity 0.55s ease, transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .curtain-stage.is-open .vip-pass-wrap {
+      opacity: 0;
+      transform: scale(0.84) translateY(-30px);
+    }
+
+    .lanyard-strap {
+      width: 44px;
+      height: 36px;
+      background: repeating-linear-gradient(
+        -45deg,
+        #1a0d2e,
+        #1a0d2e 6px,
+        #ff2e93 6px,
+        #ff2e93 10px,
+        #ffae2b 10px,
+        #ffae2b 14px
+      );
+      border-radius: 4px 4px 0 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+      position: relative;
+    }
+
+    .lanyard-clip {
+      width: 58px;
+      height: 16px;
+      background: linear-gradient(180deg, #e5e7eb, #9ca3af 55%, #4b5563);
+      border-radius: 6px;
+      margin-top: -3px;
+      margin-bottom: -8px;
+      z-index: 2;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.7);
+    }
+
+    .vip-pass {
+      width: 100%;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, transparent 40%, rgba(255, 46, 147, 0.12) 100%),
+        linear-gradient(165deg, #1b0e30 0%, #0d061a 100%);
+      border: 1.5px solid rgba(255, 216, 107, 0.55);
+      border-radius: 20px;
+      padding: 24px 20px 20px;
+      text-align: center;
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.85),
+        0 0 36px rgba(255, 46, 147, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .vip-pass::before {
+      content: "";
+      position: absolute;
+      inset: -60%;
+      background: linear-gradient(115deg, transparent 42%, rgba(255, 255, 255, 0.14) 50%, transparent 58%);
+      animation: holoSheen 4.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes holoSheen {
+      0%, 100% { transform: translateX(-45%) rotate(8deg); }
+      50% { transform: translateX(45%) rotate(8deg); }
+    }
+
+    .pass-slot {
+      width: 48px;
+      height: 8px;
+      background: #07030d;
+      border-radius: 99px;
+      margin: 0 auto 14px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .pass-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--gold);
+      background: rgba(255, 174, 43, 0.14);
+      border: 1px solid rgba(255, 216, 107, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .pass-title {
+      margin: 0 0 4px;
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      line-height: 1.05;
+      background: linear-gradient(90deg, #fff6d6 0%, var(--gold) 45%, var(--magenta) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .pass-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin: 0 0 18px;
+    }
+
+    .vip-open-btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 16px 14px;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #12061c;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--amber) 52%, #ff5fa2 100%);
+      box-shadow:
+        0 8px 24px rgba(255, 174, 43, 0.4),
+        0 0 0 2px rgba(255, 255, 255, 0.2) inset;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      position: relative;
+      z-index: 2;
+    }
+
+    .vip-open-btn:active {
+      transform: scale(0.97);
+    }
+
+    .pass-barcode {
+      margin-top: 16px;
+      opacity: 0.72;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .pass-barcode span {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.24em;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       5. MAIN STAGE CONTENT
+       ========================================================================== */
+    .stage-main {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 76px 18px 112px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.85s ease 0.35s, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+    }
+
+    body.stage-revealed .stage-main {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Festival Poster Header */
+    .poster-header {
+      text-align: center;
+      width: 100%;
+    }
+
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      background: rgba(255, 174, 43, 0.1);
+      border: 1px solid rgba(255, 216, 107, 0.3);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      backdrop-filter: blur(8px);
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--magenta);
+      box-shadow: 0 0 10px var(--magenta);
+      animation: pulseDot 1.6s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(0.9); opacity: 0.7; }
+      50% { transform: scale(1.25); opacity: 1; }
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: clamp(2.15rem, 9.5vw, 3.25rem);
+      font-weight: 900;
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, #ffffff 0%, #ffe6a3 48%, #ff9d2e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 22px rgba(255, 174, 43, 0.35));
+    }
+
+    .hero-name {
+      display: block;
+      font-size: clamp(2.8rem, 13vw, 4.1rem);
+      letter-spacing: 0.04em;
+      background: linear-gradient(90deg, var(--gold) 0%, #ff5fb0 52%, var(--cyan) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 24px rgba(255, 46, 147, 0.45));
+    }
+
+    .hero-sub {
+      margin: 10px auto 0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    /* ==========================================================================
+       6. INTERACTIVE CAKE & CANDLES CARD
+       ========================================================================== */
+    .stage-card {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-glow);
+      border-radius: 24px;
+      padding: 22px 18px 20px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow:
+        0 18px 46px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    .cake-prompt {
+      margin: 0 0 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--gold);
+      text-align: center;
+      letter-spacing: 0.02em;
+    }
+
+    .cake-hint {
+      margin: 0 0 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .cake-arena {
+      position: relative;
+      width: 100%;
+      max-width: 310px;
+      height: 235px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      margin: 4px 0 14px;
+    }
+
+    .cake-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.6));
+    }
+
+    /* Interactive Candle Row positioned cleanly atop the cake */
+    .candles-row {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 204px;
+      height: 82px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      z-index: 6;
+    }
+
+    .candle-btn {
+      position: relative;
+      background: none;
+      border: none;
+      padding: 16px 8px 4px;
+      margin: -16px -4px -4px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      outline: none;
+    }
+
+    .candle-btn:focus-visible {
+      outline: 2px solid var(--cyan);
+      border-radius: 10px;
+    }
+
+    .candle-flame-wrap {
+      position: relative;
+      width: 20px;
+      height: 28px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      margin-bottom: 2px;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .candle-btn.is-out .candle-flame-wrap {
+      opacity: 0;
+      transform: scale(0.2) translateY(6px);
+      pointer-events: none;
+    }
+
+    .flame-outer {
+      width: 15px;
+      height: 24px;
+      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+      background: radial-gradient(circle at 50% 72%, #fff8d6 0%, #ffbe2e 45%, #ff2e93 100%);
+      box-shadow:
+        0 0 14px rgba(255, 174, 43, 0.95),
+        0 0 28px rgba(255, 46, 147, 0.6);
+      transform-origin: bottom center;
+      animation: flameFlicker 0.65s ease-in-out infinite alternate;
+    }
+
+    .candle-btn:nth-child(2) .flame-outer { animation-delay: 0.14s; animation-duration: 0.58s; }
+    .candle-btn:nth-child(3) .flame-outer { animation-delay: 0.28s; animation-duration: 0.72s; }
+    .candle-btn:nth-child(4) .flame-outer { animation-delay: 0.08s; animation-duration: 0.62s; }
+    .candle-btn:nth-child(5) .flame-outer { animation-delay: 0.22s; animation-duration: 0.68s; }
+
+    .flame-inner {
+      position: absolute;
+      bottom: 3px;
+      width: 7px;
+      height: 12px;
+      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+      background: #ffffff;
+      opacity: 0.92;
+    }
+
+    @keyframes flameFlicker {
+      0% { transform: scale(0.94, 1.04) rotate(-3deg); }
+      50% { transform: scale(1.04, 0.96) rotate(2deg); }
+      100% { transform: scale(0.97, 1.07) rotate(-1.5deg); }
+    }
+
+    .candle-wick {
+      width: 2px;
+      height: 6px;
+      background: #2b1d2e;
+      border-radius: 1px;
+    }
+
+    .candle-stick {
+      width: 14px;
+      height: 44px;
+      border-radius: 4px 4px 2px 2px;
+      background: repeating-linear-gradient(
+        -35deg,
+        var(--gold),
+        var(--gold) 5px,
+        var(--magenta) 5px,
+        var(--magenta) 10px
+      );
+      box-shadow: inset -3px 0 6px rgba(0, 0, 0, 0.35), 0 0 10px rgba(255, 46, 147, 0.25);
+    }
+
+    .candle-btn:nth-child(even) .candle-stick {
+      background: repeating-linear-gradient(
+        -35deg,
+        var(--cyan),
+        var(--cyan) 5px,
+        #7c3aed 5px,
+        #7c3aed 10px
+      );
+      box-shadow: inset -3px 0 6px rgba(0, 0, 0, 0.35), 0 0 10px rgba(44, 242, 255, 0.25);
+    }
+
+    /* Smoke puff particles */
+    .smoke-puff {
+      position: absolute;
+      top: 16px;
+      left: 50%;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(226, 218, 240, 0.75) 0%, rgba(226, 218, 240, 0) 70%);
+      pointer-events: none;
+      animation: smokeRise 1.15s ease-out forwards;
+    }
+
+    @keyframes smokeRise {
+      0% {
+        opacity: 0.85;
+        transform: translate(-50%, 0) scale(0.6);
+      }
+      50% {
+        opacity: 0.45;
+        transform: translate(calc(-50% + var(--drift, 8px)), -26px) scale(1.6);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--drift2, -6px)), -54px) scale(2.5);
+      }
+    }
+
+    .wish-btn {
+      border: 1px solid rgba(255, 216, 107, 0.5);
+      background: linear-gradient(135deg, rgba(255, 174, 43, 0.2), rgba(255, 46, 147, 0.22));
+      color: var(--text-main);
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 12px 22px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(255, 46, 147, 0.22);
+      transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .wish-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* ==========================================================================
+       7. HIDDEN PERSONAL NOTE FROM DAD (REVEALED AFTER ALL CANDLES OUT)
+       ========================================================================== */
+    .dad-note-card {
+      width: 100%;
+      border-radius: 22px;
+      padding: 0 22px;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transform: translateY(16px) scale(0.97);
+      background:
+        linear-gradient(145deg, rgba(255, 216, 107, 0.14) 0%, rgba(25, 12, 42, 0.92) 55%, rgba(255, 46, 147, 0.12) 100%);
+      border: 1px solid rgba(255, 216, 107, 0.48);
+      box-shadow:
+        0 18px 44px rgba(0, 0, 0, 0.6),
+        0 0 28px rgba(255, 174, 43, 0.18);
+      transition:
+        max-height 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.7s ease,
+        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+        padding 0.6s ease;
+    }
+
+    .dad-note-card.is-visible {
+      max-height: 440px;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      padding: 22px 22px 20px;
+    }
+
+    .dad-note-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dad-note-text {
+      margin: 0 0 14px;
+      font-size: 17px;
+      line-height: 1.5;
+      font-weight: 500;
+      color: #fffaf2;
+    }
+
+    .dad-note-sign {
+      margin: 0 0 14px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.02em;
+    }
+
+    .dad-note-ps {
+      margin: 0;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(255, 216, 107, 0.28);
+      font-size: 15px;
+      line-height: 1.45;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* ==========================================================================
+       8. EASTER EGG: GLASTONBURY-STYLE WRISTBAND BADGE
+       ========================================================================== */
+    .wristband-wrap {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .wristband-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(44, 242, 255, 0.45);
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 46, 147, 0.22) 0px,
+          rgba(255, 46, 147, 0.22) 8px,
+          rgba(255, 174, 43, 0.2) 8px,
+          rgba(255, 174, 43, 0.2) 16px,
+          rgba(44, 242, 255, 0.16) 16px,
+          rgba(44, 242, 255, 0.16) 24px
+        ),
+        rgba(14, 8, 28, 0.9);
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      cursor: pointer;
+      box-shadow: 0 0 18px rgba(44, 242, 255, 0.2);
+      animation: wristbandPulse 3.2s ease-in-out infinite;
+      transition: transform 0.16s ease;
+    }
+
+    .wristband-btn:active {
+      transform: scale(0.95);
+    }
+
+    @keyframes wristbandPulse {
+      0%, 100% { box-shadow: 0 0 12px rgba(44, 242, 255, 0.18); }
+      50% { box-shadow: 0 0 24px rgba(255, 46, 147, 0.42); }
+    }
+
+    .wristband-bead {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      background: linear-gradient(135deg, var(--gold), var(--amber));
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.6);
+      flex-shrink: 0;
+    }
+
+    /* Easter Egg Modal */
+    .egg-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(6, 2, 14, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+
+    .egg-modal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .egg-modal {
+      width: 100%;
+      max-width: 360px;
+      background: linear-gradient(160deg, #1d0e38 0%, #0d061b 100%);
+      border: 1.5px solid rgba(44, 242, 255, 0.55);
+      border-radius: 22px;
+      padding: 24px 20px 20px;
+      text-align: center;
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.85),
+        0 0 32px rgba(44, 242, 255, 0.2);
+      transform: scale(0.9) rotateX(12deg);
+      transition: transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .egg-modal-backdrop.is-open .egg-modal {
+      transform: scale(1) rotateX(0deg);
+    }
+
+    .egg-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--cyan);
+      border: 1px solid rgba(44, 242, 255, 0.4);
+      background: rgba(44, 242, 255, 0.1);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .egg-title {
+      margin: 0 0 10px;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .egg-copy {
+      margin: 0 0 18px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: #ede6f7;
+    }
+
+    .egg-close-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #0d061a;
+      background: linear-gradient(135deg, var(--cyan), var(--gold));
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       9. FLOATING STAGE-DECK TOOLBAR
+       ========================================================================== */
+    .stage-deck {
+      position: fixed;
+      bottom: max(14px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 35;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: rgba(14, 7, 27, 0.84);
+      border: 1px solid rgba(255, 216, 107, 0.28);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+      max-width: calc(100vw - 24px);
+    }
+
+    .deck-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 10px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.14s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .deck-btn:active {
+      transform: scale(0.95);
+    }
+
+    .deck-btn--pyro {
+      background: linear-gradient(135deg, rgba(255, 174, 43, 0.28), rgba(255, 46, 147, 0.3));
+      border-color: rgba(255, 216, 107, 0.5);
+      color: var(--gold);
+    }
+
+    .deck-btn.is-muted {
+      opacity: 0.65;
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .tap-hint {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: rgba(199, 184, 217, 0.72);
+      text-align: center;
+      letter-spacing: 0.06em;
+      margin: -4px 0 0;
+    }
+  </style>
+</head>
+<body>
+  <!-- ======================================================================
+       STAGE ATMOSPHERE: SPOTLIGHTS, TRUSS & SWAYING FAIRY LIGHTS
+       ====================================================================== -->
+  <div class="stage-lights" aria-hidden="true">
+    <div class="spotlight spotlight--amber"></div>
+    <div class="spotlight spotlight--magenta"></div>
+    <div class="spotlight spotlight--gold"></div>
+  </div>
+
+  <div class="stage-truss" aria-hidden="true"></div>
+
+  <div class="fairy-lights-wrap" aria-hidden="true">
+    <svg class="fairy-svg" viewBox="0 0 600 76" preserveAspectRatio="none">
+      <defs>
+        <filter id="bulbGlow" x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="3.5" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+      </defs>
+      <!-- Catenary cable -->
+      <path d="M 0,6 Q 150,54 300,24 Q 450,54 600,6" fill="none" stroke="rgba(255,216,107,0.38)" stroke-width="2" />
+      <!-- Dark-neon festival bunting triangles -->
+      <polygon points="36,19 58,27 44,44" fill="#ff2e93" opacity="0.82" />
+      <polygon points="84,32 108,37 94,55" fill="#ffae2b" opacity="0.82" />
+      <polygon points="136,40 160,41 148,59" fill="#2cf2ff" opacity="0.78" />
+      <polygon points="190,37 214,33 204,52" fill="#ffd86b" opacity="0.85" />
+      <polygon points="244,29 268,25 258,44" fill="#ff2e93" opacity="0.82" />
+      <polygon points="332,25 356,29 342,44" fill="#2cf2ff" opacity="0.78" />
+      <polygon points="386,33 410,37 396,52" fill="#ffae2b" opacity="0.82" />
+      <polygon points="440,41 464,40 452,59" fill="#ff2e93" opacity="0.82" />
+      <polygon points="492,37 516,32 506,55" fill="#ffd86b" opacity="0.85" />
+      <polygon points="542,27 564,19 556,44" fill="#2cf2ff" opacity="0.78" />
+      <!-- Glowing fairy bulbs -->
+      <g filter="url(#bulbGlow)">
+        <circle class="bulb" cx="22" cy="14" r="4.5" fill="#ffd86b" />
+        <circle class="bulb" cx="72" cy="30" r="4.5" fill="#ff2e93" />
+        <circle class="bulb" cx="122" cy="39" r="4.5" fill="#ffae2b" />
+        <circle class="bulb" cx="176" cy="40" r="4.5" fill="#2cf2ff" />
+        <circle class="bulb" cx="230" cy="33" r="4.5" fill="#ffd86b" />
+        <circle class="bulb" cx="300" cy="24" r="5" fill="#ff2e93" />
+        <circle class="bulb" cx="370" cy="33" r="4.5" fill="#ffae2b" />
+        <circle class="bulb" cx="424" cy="40" r="4.5" fill="#2cf2ff" />
+        <circle class="bulb" cx="478" cy="39" r="4.5" fill="#ffd86b" />
+        <circle class="bulb" cx="528" cy="30" r="4.5" fill="#ff2e93" />
+        <circle class="bulb" cx="578" cy="14" r="4.5" fill="#ffae2b" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- ======================================================================
+       FULL-SCREEN PHYSICS CONFETTI & PYROTECHNICS CANVAS
+       ====================================================================== -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- ======================================================================
+       GRAND VELVET CURTAIN & VIP BACKSTAGE PASS OVERLAY
+       ====================================================================== -->
+  <div class="curtain-stage" id="curtain-stage" role="dialog" aria-modal="true" aria-label="VIP Backstage Pass">
+    <div class="curtain curtain--left"></div>
+    <div class="curtain curtain--right"></div>
+
+    <div class="vip-pass-wrap">
+      <div class="lanyard-strap" aria-hidden="true"></div>
+      <div class="lanyard-clip" aria-hidden="true"></div>
+      <div class="vip-pass">
+        <div class="pass-slot" aria-hidden="true"></div>
+        <div class="pass-tag">ACCESS ALL AREAS • 22 DEC</div>
+        <h1 class="pass-title">SOPH'S BIRTHDAY</h1>
+        <p class="pass-meta">MAIN STAGE • BRISTOL • VIP</p>
+
+        <button class="vip-open-btn" id="open-stage-btn" type="button">
+          VIP Pass: Backstage Access — Press to Open
+        </button>
+
+        <div class="pass-barcode" aria-hidden="true">
+          <svg width="190" height="28" viewBox="0 0 190 28">
+            <g fill="#e5ddf2">
+              <rect x="0" y="0" width="3" height="28" />
+              <rect x="6" y="0" width="2" height="28" />
+              <rect x="11" y="0" width="5" height="28" />
+              <rect x="19" y="0" width="2" height="28" />
+              <rect x="25" y="0" width="4" height="28" />
+              <rect x="33" y="0" width="2" height="28" />
+              <rect x="38" y="0" width="6" height="28" />
+              <rect x="48" y="0" width="2" height="28" />
+              <rect x="53" y="0" width="3" height="28" />
+              <rect x="60" y="0" width="5" height="28" />
+              <rect x="68" y="0" width="2" height="28" />
+              <rect x="74" y="0" width="4" height="28" />
+              <rect x="82" y="0" width="2" height="28" />
+              <rect x="88" y="0" width="6" height="28" />
+              <rect x="98" y="0" width="2" height="28" />
+              <rect x="104" y="0" width="4" height="28" />
+              <rect x="112" y="0" width="3" height="28" />
+              <rect x="118" y="0" width="5" height="28" />
+              <rect x="127" y="0" width="2" height="28" />
+              <rect x="133" y="0" width="4" height="28" />
+              <rect x="141" y="0" width="2" height="28" />
+              <rect x="147" y="0" width="6" height="28" />
+              <rect x="157" y="0" width="3" height="28" />
+              <rect x="164" y="0" width="2" height="28" />
+              <rect x="170" y="0" width="5" height="28" />
+              <rect x="179" y="0" width="3" height="28" />
+              <rect x="186" y="0" width="4" height="28" />
+            </g>
+          </svg>
+          <span>AAA-SOPH-2212-BRS</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MAIN STAGE CONTENT
+       ====================================================================== -->
+  <main class="stage-main" id="stage-main">
+    <header class="poster-header">
+      <div class="eyebrow-pill">
+        <span class="eyebrow-dot" aria-hidden="true"></span>
+        <span>22 DEC • MAIN STAGE • BRISTOL</span>
+      </div>
+      <h1 class="hero-title">
+        HAPPY BIRTHDAY
+        <span class="hero-name">SOPH</span>
+      </h1>
+      <p class="hero-sub">Headliner • Stage Carpenter • Queen of the Build</p>
+    </header>
+
+    <!-- INTERACTIVE BIRTHDAY CAKE & CANDLES -->
+    <section class="stage-card" aria-label="Interactive Birthday Cake">
+      <p class="cake-prompt" id="cake-prompt">Tap each candle to blow it out — or make a wish!</p>
+      <p class="cake-hint" id="cake-hint">5 of 5 flames burning bright</p>
+
+      <div class="cake-arena">
+        <!-- 5 Interactive Candles -->
+        <div class="candles-row" id="candles-row">
+          <button class="candle-btn" type="button" aria-label="Blow out candle 1" data-candle="0">
+            <span class="candle-flame-wrap"><span class="flame-outer"></span><span class="flame-inner"></span></span>
+            <span class="candle-wick"></span>
+            <span class="candle-stick"></span>
+          </button>
+          <button class="candle-btn" type="button" aria-label="Blow out candle 2" data-candle="1">
+            <span class="candle-flame-wrap"><span class="flame-outer"></span><span class="flame-inner"></span></span>
+            <span class="candle-wick"></span>
+            <span class="candle-stick"></span>
+          </button>
+          <button class="candle-btn" type="button" aria-label="Blow out candle 3" data-candle="2">
+            <span class="candle-flame-wrap"><span class="flame-outer"></span><span class="flame-inner"></span></span>
+            <span class="candle-wick"></span>
+            <span class="candle-stick"></span>
+          </button>
+          <button class="candle-btn" type="button" aria-label="Blow out candle 4" data-candle="3">
+            <span class="candle-flame-wrap"><span class="flame-outer"></span><span class="flame-inner"></span></span>
+            <span class="candle-wick"></span>
+            <span class="candle-stick"></span>
+          </button>
+          <button class="candle-btn" type="button" aria-label="Blow out candle 5" data-candle="4">
+            <span class="candle-flame-wrap"><span class="flame-outer"></span><span class="flame-inner"></span></span>
+            <span class="candle-wick"></span>
+            <span class="candle-stick"></span>
+          </button>
+        </div>
+
+        <!-- Midnight-Neon Geometric Multi-Tier Cake SVG -->
+        <svg class="cake-svg" viewBox="0 0 320 175" aria-hidden="true">
+          <defs>
+            <linearGradient id="tierTop" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#2b124c" />
+              <stop offset="100%" stop-color="#17092b" />
+            </linearGradient>
+            <linearGradient id="tierBot" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#361459" />
+              <stop offset="100%" stop-color="#19082e" />
+            </linearGradient>
+            <linearGradient id="neonDrip" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#ff2e93" />
+              <stop offset="50%" stop-color="#ffae2b" />
+              <stop offset="100%" stop-color="#ff2e93" />
+            </linearGradient>
+            <linearGradient id="goldStand" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#9e6d1c" />
+              <stop offset="50%" stop-color="#ffd86b" />
+              <stop offset="100%" stop-color="#9e6d1c" />
+            </linearGradient>
+          </defs>
+
+          <!-- Glowing stage cake stand -->
+          <ellipse cx="160" cy="158" rx="136" ry="12" fill="rgba(255, 174, 43, 0.22)" />
+          <rect x="34" y="148" width="252" height="10" rx="5" fill="url(#goldStand)" />
+          <path d="M 134,158 L 186,158 L 198,170 L 122,170 Z" fill="url(#goldStand)" opacity="0.85" />
+
+          <!-- Bottom Tier -->
+          <rect x="46" y="92" width="228" height="56" rx="10" fill="url(#tierBot)" stroke="#ffd86b" stroke-opacity="0.45" stroke-width="1.5" />
+          <!-- Neon geometric chevrons on bottom tier -->
+          <polyline points="56,132 76,112 96,132 116,112 136,132 156,112 176,132 196,112 216,132 236,112 256,132"
+                    fill="none" stroke="#2cf2ff" stroke-width="2" stroke-opacity="0.7" stroke-linecap="round" stroke-linejoin="round" />
+          <!-- Bottom tier neon icing drips -->
+          <path d="M 46,98 Q 46,92 56,92 L 264,92 Q 274,92 274,98 L 274,104 Q 262,118 250,103 Q 238,122 224,104 Q 210,116 196,103 Q 182,124 166,104 Q 152,117 138,103 Q 124,122 108,104 Q 94,116 80,103 Q 66,118 46,104 Z"
+                fill="url(#neonDrip)" opacity="0.92" />
+
+          <!-- Top Tier -->
+          <rect x="74" y="38" width="172" height="54" rx="10" fill="url(#tierTop)" stroke="#ffd86b" stroke-opacity="0.55" stroke-width="1.5" />
+          <!-- Gold piping dots -->
+          <g fill="#ffd86b">
+            <circle cx="92" cy="78" r="2.5" />
+            <circle cx="114" cy="78" r="2.5" />
+            <circle cx="136" cy="78" r="2.5" />
+            <circle cx="158" cy="78" r="2.5" />
+            <circle cx="180" cy="78" r="2.5" />
+            <circle cx="202" cy="78" r="2.5" />
+            <circle cx="224" cy="78" r="2.5" />
+          </g>
+          <!-- Top tier icing drips -->
+          <path d="M 74,44 Q 74,38 84,38 L 236,38 Q 246,38 246,44 L 246,50 Q 234,64 222,50 Q 208,68 194,50 Q 180,62 166,50 Q 152,69 138,50 Q 124,63 110,50 Q 96,65 74,50 Z"
+                fill="url(#neonDrip)" />
+        </svg>
+      </div>
+
+      <button class="wish-btn" id="wish-btn" type="button">Make a Wish (Blow All)</button>
+    </section>
+
+    <!-- HIDDEN PERSONAL NOTE FROM DAD (Revealed when all 5 candles are out) -->
+    <section class="dad-note-card" id="dad-note-card" aria-live="polite">
+      <div class="dad-note-label">
+        <span>★</span>
+        <span>Backstage Note • Sealed for Soph</span>
+      </div>
+      <p class="dad-note-text">Looking forward to seeing you after Christmas; we can have a good catch-up, pop out for lunch and enjoy a few glasses of Red.</p>
+      <p class="dad-note-sign">Lots of Love, Dad xxx</p>
+      <p class="dad-note-ps">P.S. Are you going to be working at Glasto next summer?</p>
+    </section>
+
+    <!-- HIDDEN EASTER EGG: GLASTONBURY-STYLE WRISTBAND -->
+    <div class="wristband-wrap">
+      <button class="wristband-btn" id="wristband-btn" type="button" aria-label="Open backstage wristband Easter egg">
+        <span class="wristband-bead" aria-hidden="true"></span>
+        <span>AAA WRISTBAND • WORTHY FARM / BRS</span>
+      </button>
+    </div>
+
+    <p class="tap-hint">Tip: Tap anywhere on the night sky for instant pyrotechnics</p>
+  </main>
+
+  <!-- ======================================================================
+       EASTER EGG MODAL
+       ====================================================================== -->
+  <div class="egg-modal-backdrop" id="egg-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="egg-title">
+    <div class="egg-modal">
+      <div class="egg-badge">SECRET BACKSTAGE PASS • CREW ONLY</div>
+      <h2 class="egg-title" id="egg-title">Cheers to the Stage Legend!</h2>
+      <p class="egg-copy">
+        Here’s to steel-toe boots, emergency gaffer tape, surviving Worthy Farm mud, and building stages better than anyone else in Bristol.
+        <br /><br />
+        Raise a glass tonight, Soph — you’ve earned the VIP rider and a full main-stage encore!
+      </p>
+      <button class="egg-close-btn" id="egg-close-btn" type="button">Back to the Stage</button>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       FLOATING STAGE-DECK TOOLBAR
+       ====================================================================== -->
+  <nav class="stage-deck" aria-label="Stage Controls">
+    <button class="deck-btn" id="mute-btn" type="button" aria-pressed="false">
+      <svg id="icon-sound-on" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+      <svg id="icon-sound-off" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+      <span id="mute-label">Mute</span>
+    </button>
+
+    <button class="deck-btn" id="replay-btn" type="button">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="1 4 1 10 7 10"></polyline>
+        <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+      </svg>
+      <span>Replay Tune</span>
+    </button>
+
+    <button class="deck-btn deck-btn--pyro" id="pyro-btn" type="button">
+      <span>Encore Pyro!</span>
+    </button>
+  </nav>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* ======================================================================
+         1. WEB AUDIO SYNTHESIZER ENGINE (ZERO EXTERNAL AUDIO)
+         ====================================================================== */
+      class FestivalAudioEngine {
+        constructor() {
+          this.ctx = null;
+          this.masterGain = null;
+          this.isMuted = false;
+          this.songTimers = [];
+        }
+
+        // Safely initialize and resume AudioContext on user gesture
+        unlock() {
+          try {
+            if (!this.ctx) {
+              const AudioCtx = window.AudioContext || window.webkitAudioContext;
+              this.ctx = new AudioCtx();
+              this.masterGain = this.ctx.createGain();
+              this.masterGain.gain.value = this.isMuted ? 0 : 0.72;
+              this.masterGain.connect(this.ctx.destination);
+            }
+            if (this.ctx.state === "suspended") {
+              this.ctx.resume();
+            }
+          } catch (err) {
+            // Audio unavailable; fail gracefully without breaking visuals
+          }
+        }
+
+        setMuted(muted) {
+          this.isMuted = muted;
+          if (this.masterGain && this.ctx) {
+            this.masterGain.gain.setTargetAtTime(muted ? 0 : 0.72, this.ctx.currentTime, 0.03);
+          }
+        }
+
+        stopSong() {
+          this.songTimers.forEach((id) => clearTimeout(id));
+          this.songTimers = [];
+        }
+
+        // Convert MIDI note number to frequency in Hz
+        midiToFreq(midi) {
+          return 440 * Math.pow(2, (midi - 69) / 12);
+        }
+
+        // Warm Rhodes-style electric piano voice
+        playRhodes(midi, startTime, duration, velocity = 0.28) {
+          if (!this.ctx || !this.masterGain) return;
+          const freq = this.midiToFreq(midi);
+
+          const osc1 = this.ctx.createOscillator();
+          const osc2 = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          const bellGain = this.ctx.createGain();
+
+          osc1.type = "sine";
+          osc1.frequency.setValueAtTime(freq, startTime);
+
+          osc2.type = "triangle";
+          osc2.frequency.setValueAtTime(freq * 2, startTime);
+
+          gain.gain.setValueAtTime(0.0001, startTime);
+          gain.gain.linearRampToValueAtTime(velocity, startTime + 0.018);
+          gain.gain.exponentialRampToValueAtTime(velocity * 0.45, startTime + duration * 0.6);
+          gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration + 0.14);
+
+          bellGain.gain.setValueAtTime(0.0001, startTime);
+          bellGain.gain.linearRampToValueAtTime(velocity * 0.22, startTime + 0.01);
+          bellGain.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.22);
+
+          osc1.connect(gain);
+          osc2.connect(bellGain);
+          bellGain.connect(gain);
+          gain.connect(this.masterGain);
+
+          osc1.start(startTime);
+          osc2.start(startTime);
+          osc1.stop(startTime + duration + 0.16);
+          osc2.stop(startTime + duration + 0.16);
+        }
+
+        // Warm synth-brass stab for chords
+        playBrassChord(midis, startTime, duration, velocity = 0.085) {
+          if (!this.ctx || !this.masterGain) return;
+          const filter = this.ctx.createBiquadFilter();
+          filter.type = "lowpass";
+          filter.frequency.setValueAtTime(650, startTime);
+          filter.frequency.exponentialRampToValueAtTime(2200, startTime + 0.09);
+          filter.frequency.exponentialRampToValueAtTime(900, startTime + duration);
+
+          const gain = this.ctx.createGain();
+          gain.gain.setValueAtTime(0.0001, startTime);
+          gain.gain.linearRampToValueAtTime(velocity, startTime + 0.045);
+          gain.gain.exponentialRampToValueAtTime(velocity * 0.7, startTime + duration * 0.75);
+          gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration + 0.18);
+
+          filter.connect(gain);
+          gain.connect(this.masterGain);
+
+          midis.forEach((m) => {
+            const osc = this.ctx.createOscillator();
+            osc.type = "sawtooth";
+            osc.frequency.setValueAtTime(this.midiToFreq(m), startTime);
+            osc.detune.setValueAtTime((Math.random() - 0.5) * 10, startTime);
+            osc.connect(filter);
+            osc.start(startTime);
+            osc.stop(startTime + duration + 0.2);
+          });
+        }
+
+        // Light walking synth bass
+        playBass(midi, startTime, duration, velocity = 0.2) {
+          if (!this.ctx || !this.masterGain) return;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(this.midiToFreq(midi), startTime);
+
+          gain.gain.setValueAtTime(0.0001, startTime);
+          gain.gain.linearRampToValueAtTime(velocity, startTime + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+          osc.connect(gain);
+          gain.connect(this.masterGain);
+          osc.start(startTime);
+          osc.stop(startTime + duration + 0.05);
+        }
+
+        // Upbeat Happy Birthday in F Major
+        playHappyBirthday() {
+          this.unlock();
+          if (!this.ctx) return;
+          this.stopSong();
+
+          const beat = 60 / 122; // lively 122 BPM
+          const now = this.ctx.currentTime + 0.08;
+
+          // Melody: [midi, beatOffset, durationInBeats]
+          const melody = [
+            // "Happy birthday to you"
+            [60, 0.0, 0.7], [60, 0.75, 0.25], [62, 1.0, 1.0], [60, 2.0, 1.0], [65, 3.0, 1.0], [64, 4.0, 1.85],
+            // "Happy birthday to you"
+            [60, 6.0, 0.7], [60, 6.75, 0.25], [62, 7.0, 1.0], [60, 8.0, 1.0], [67, 9.0, 1.0], [65, 10.0, 1.85],
+            // "Happy birthday dear Soph"
+            [60, 12.0, 0.7], [60, 12.75, 0.25], [72, 13.0, 1.0], [69, 14.0, 1.0], [65, 15.0, 1.0], [64, 16.0, 1.0], [62, 17.0, 1.5],
+            // "Happy birthday to you!"
+            [70, 18.75, 0.7], [70, 19.5, 0.25], [69, 19.75, 1.0], [65, 20.75, 1.0], [67, 21.75, 1.0], [65, 22.75, 2.4]
+          ];
+
+          // Brass accompaniment chords: [midis[], beatOffset, durationInBeats]
+          const chords = [
+            [[53, 57, 60], 1.0, 2.5],       // F
+            [[52, 55, 58, 60], 4.0, 2.0],   // C7
+            [[52, 55, 58, 60], 7.0, 2.5],   // C7
+            [[53, 57, 60], 10.0, 2.0],      // F
+            [[53, 57, 60, 63], 13.0, 2.0],  // F7
+            [[58, 62, 65], 15.0, 3.2],      // Bb
+            [[53, 57, 60], 19.75, 1.8],     // F
+            [[52, 55, 58, 60], 21.75, 1.0], // C7
+            [[53, 57, 60, 64], 22.75, 2.5]  // Fmaj7
+          ];
+
+          // Walking bassline: [midi, beatOffset, durationInBeats]
+          const bass = [
+            [41, 1.0, 0.9], [45, 2.0, 0.9], [48, 3.0, 0.9], [48, 4.0, 1.6],
+            [48, 7.0, 0.9], [43, 8.0, 0.9], [48, 9.0, 0.9], [41, 10.0, 1.6],
+            [41, 13.0, 0.9], [45, 14.0, 0.9], [46, 15.0, 0.9], [50, 16.0, 0.9], [46, 17.0, 1.2],
+            [41, 19.75, 0.9], [45, 20.75, 0.9], [48, 21.75, 0.9], [41, 22.75, 2.2]
+          ];
+
+          melody.forEach(([m, offset, dur]) => {
+            this.playRhodes(m, now + offset * beat, dur * beat, 0.3);
+          });
+          chords.forEach(([notes, offset, dur]) => {
+            this.playBrassChord(notes, now + offset * beat, dur * beat, 0.075);
+          });
+          bass.forEach(([m, offset, dur]) => {
+            this.playBass(m, now + offset * beat, dur * beat, 0.22);
+          });
+        }
+
+        // Curtain whoosh + shimmer on reveal
+        playCurtainReveal() {
+          this.unlock();
+          if (!this.ctx || !this.masterGain) return;
+          const now = this.ctx.currentTime;
+
+          // Filtered noise whoosh
+          const bufferSize = this.ctx.sampleRate * 0.9;
+          const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+
+          const noise = this.ctx.createBufferSource();
+          noise.buffer = buffer;
+
+          const filter = this.ctx.createBiquadFilter();
+          filter.type = "bandpass";
+          filter.frequency.setValueAtTime(240, now);
+          filter.frequency.exponentialRampToValueAtTime(1600, now + 0.55);
+          filter.Q.value = 1.4;
+
+          const gain = this.ctx.createGain();
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.18, now + 0.22);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.85);
+
+          noise.connect(filter);
+          filter.connect(gain);
+          gain.connect(this.masterGain);
+          noise.start(now);
+
+          // Shimmer arpeggio
+          [65, 69, 72, 77].forEach((m, i) => {
+            this.playRhodes(m, now + i * 0.065, 0.5, 0.16);
+          });
+        }
+
+        // Soft airy puff when extinguishing a candle
+        playCandlePuff() {
+          this.unlock();
+          if (!this.ctx || !this.masterGain) return;
+          const now = this.ctx.currentTime;
+
+          const bufferSize = Math.floor(this.ctx.sampleRate * 0.28);
+          const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+
+          const noise = this.ctx.createBufferSource();
+          noise.buffer = buffer;
+
+          const filter = this.ctx.createBiquadFilter();
+          filter.type = "lowpass";
+          filter.frequency.setValueAtTime(950, now);
+          filter.frequency.exponentialRampToValueAtTime(220, now + 0.24);
+
+          const gain = this.ctx.createGain();
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.24, now + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.26);
+
+          noise.connect(filter);
+          filter.connect(gain);
+          gain.connect(this.masterGain);
+          noise.start(now);
+        }
+
+        // Celebratory finale chord + firework crackle
+        playFinaleFanfare() {
+          this.unlock();
+          if (!this.ctx || !this.masterGain) return;
+          const now = this.ctx.currentTime;
+
+          // Rising brass fanfare (Fmaj9)
+          this.playBrassChord([53, 57, 60, 64, 67], now, 1.4, 0.1);
+          [65, 69, 72, 76, 79, 84].forEach((m, idx) => {
+            this.playRhodes(m, now + idx * 0.075, 0.75, 0.2);
+          });
+
+          // Crackle bursts
+          for (let i = 0; i < 6; i++) {
+            const t = now + 0.15 + i * 0.14;
+            const osc = this.ctx.createOscillator();
+            const g = this.ctx.createGain();
+            osc.type = "square";
+            osc.frequency.setValueAtTime(900 + Math.random() * 1400, t);
+            g.gain.setValueAtTime(0.04, t);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + 0.045);
+            osc.connect(g);
+            g.connect(this.masterGain);
+            osc.start(t);
+            osc.stop(t + 0.05);
+          }
+        }
+
+        // Playful neon chime for Easter Egg
+        playEasterEggChime() {
+          this.unlock();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime;
+          [72, 76, 79, 84].forEach((m, i) => {
+            this.playRhodes(m, now + i * 0.06, 0.42, 0.18);
+          });
+        }
+      }
+
+      const audio = new FestivalAudioEngine();
+
+      /* ======================================================================
+         2. PHYSICS-BASED CONFETTI & PYROTECHNICS CANVAS ENGINE (60FPS)
+         ====================================================================== */
+      const canvas = document.getElementById("fx-canvas");
+      const ctx = canvas.getContext("2d");
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let vw = window.innerWidth;
+      let vh = window.innerHeight;
+
+      function resizeCanvas() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        vw = window.innerWidth;
+        vh = window.innerHeight;
+        canvas.width = Math.floor(vw * dpr);
+        canvas.height = Math.floor(vh * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      window.addEventListener("resize", resizeCanvas, { passive: true });
+      resizeCanvas();
+
+      const COLORS = ["#ffd86b", "#ffae2b", "#ff2e93", "#2cf2ff", "#ffffff", "#c084fc"];
+      const confetti = [];
+      const sparks = [];
+
+      // Spawn 3D-tumbling metallic confetti
+      function spawnConfetti(x, y, count = 48) {
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 2.5 + Math.random() * 8.5;
+          confetti.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - (2.5 + Math.random() * 4),
+            w: 6 + Math.random() * 6,
+            h: 4 + Math.random() * 5,
+            color: COLORS[Math.floor(Math.random() * COLORS.length)],
+            rot: Math.random() * Math.PI * 2,
+            rotSpeed: (Math.random() - 0.5) * 0.25,
+            tilt: Math.random() * Math.PI,
+            tiltSpeed: 0.08 + Math.random() * 0.14,
+            wobble: Math.random() * Math.PI * 2,
+            alpha: 1,
+            life: 0,
+            maxLife: 110 + Math.random() * 75
+          });
+        }
+      }
+
+      // Spawn aerial pyrotechnic firework burst with glowing trails
+      function spawnFirework(x, y, count = 44) {
+        const baseColor = COLORS[Math.floor(Math.random() * 4)];
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
+          const speed = 1.8 + Math.random() * 6.8;
+          sparks.push({
+            x,
+            y,
+            px: x,
+            py: y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            color: Math.random() > 0.28 ? baseColor : "#ffffff",
+            size: 1.8 + Math.random() * 2.2,
+            alpha: 1,
+            decay: 0.014 + Math.random() * 0.016
+          });
+        }
+      }
+
+      function triggerShowBurst(x = vw * 0.5, y = vh * 0.32) {
+        spawnFirework(x, y, 48);
+        spawnConfetti(x, y, 42);
+      }
+
+      function triggerGrandFinale() {
+        const points = [
+          [vw * 0.25, vh * 0.26],
+          [vw * 0.75, vh * 0.24],
+          [vw * 0.5, vh * 0.2],
+          [vw * 0.35, vh * 0.36],
+          [vw * 0.68, vh * 0.34]
+        ];
+        points.forEach(([px, py], idx) => {
+          setTimeout(() => {
+            spawnFirework(px, py, 56);
+            spawnConfetti(px, py, 36);
+          }, idx * 240);
+        });
+      }
+
+      function renderFX() {
+        ctx.clearRect(0, 0, vw, vh);
+
+        // Update & draw confetti
+        for (let i = confetti.length - 1; i >= 0; i--) {
+          const p = confetti[i];
+          p.life++;
+          p.vx *= 0.985;
+          p.vy = p.vy * 0.985 + 0.16; // gravity
+          p.wobble += 0.09;
+          p.x += p.vx + Math.sin(p.wobble) * 0.6;
+          p.y += p.vy;
+          p.rot += p.rotSpeed;
+          p.tilt += p.tiltSpeed;
+
+          if (p.life > p.maxLife * 0.72) {
+            p.alpha = Math.max(0, 1 - (p.life - p.maxLife * 0.72) / (p.maxLife * 0.28));
+          }
+
+          if (p.life >= p.maxLife || p.y > vh + 40) {
+            confetti.splice(i, 1);
+            continue;
+          }
+
+          ctx.save();
+          ctx.globalAlpha = p.alpha;
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.scale(1, Math.cos(p.tilt));
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w * 0.5, -p.h * 0.5, p.w, p.h);
+          ctx.restore();
+        }
+
+        // Update & draw pyrotechnic sparks with additive glow
+        ctx.save();
+        ctx.globalCompositeOperation = "lighter";
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const s = sparks[i];
+          s.px = s.x;
+          s.py = s.y;
+          s.vx *= 0.955;
+          s.vy = s.vy * 0.955 + 0.085;
+          s.x += s.vx;
+          s.y += s.vy;
+          s.alpha -= s.decay;
+
+          if (s.alpha <= 0.02) {
+            sparks.splice(i, 1);
+            continue;
+          }
+
+          ctx.globalAlpha = s.alpha;
+          ctx.strokeStyle = s.color;
+          ctx.lineWidth = s.size;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(s.px, s.py);
+          ctx.lineTo(s.x, s.y);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        requestAnimationFrame(renderFX);
+      }
+
+      /* ======================================================================
+         3. INTERACTIVE FEATURES WIRING
+         ====================================================================== */
+      const curtainStage = document.getElementById("curtain-stage");
+      const openStageBtn = document.getElementById("open-stage-btn");
+      const candleBtns = Array.from(document.querySelectorAll(".candle-btn"));
+      const cakePrompt = document.getElementById("cake-prompt");
+      const cakeHint = document.getElementById("cake-hint");
+      const wishBtn = document.getElementById("wish-btn");
+      const dadNoteCard = document.getElementById("dad-note-card");
+      const muteBtn = document.getElementById("mute-btn");
+      const muteLabel = document.getElementById("mute-label");
+      const iconSoundOn = document.getElementById("icon-sound-on");
+      const iconSoundOff = document.getElementById("icon-sound-off");
+      const replayBtn = document.getElementById("replay-btn");
+      const pyroBtn = document.getElementById("pyro-btn");
+      const wristbandBtn = document.getElementById("wristband-btn");
+      const eggModalBackdrop = document.getElementById("egg-modal-backdrop");
+      const eggCloseBtn = document.getElementById("egg-close-btn");
+
+      let stageOpened = false;
+      let finaleTriggered = false;
+      const candleStates = [true, true, true, true, true]; // true = lit
+
+      // 1. Grand Curtain Reveal
+      openStageBtn.addEventListener("click", () => {
+        if (stageOpened) return;
+        stageOpened = true;
+        audio.unlock();
+        audio.playCurtainReveal();
+
+        curtainStage.classList.add("is-open");
+        document.body.classList.add("stage-revealed");
+
+        setTimeout(() => {
+          triggerShowBurst(vw * 0.5, vh * 0.28);
+          setTimeout(() => triggerShowBurst(vw * 0.26, vh * 0.34), 220);
+          setTimeout(() => triggerShowBurst(vw * 0.74, vh * 0.34), 420);
+          audio.playHappyBirthday();
+        }, 380);
+      });
+
+      // 2. Interactive Candles & Smoke Puffs
+      function spawnSmokePuffs(btn) {
+        for (let i = 0; i < 3; i++) {
+          const puff = document.createElement("span");
+          puff.className = "smoke-puff";
+          puff.style.setProperty("--drift", `${(Math.random() - 0.5) * 18}px`);
+          puff.style.setProperty("--drift2", `${(Math.random() - 0.5) * 24}px`);
+          puff.style.animationDelay = `${i * 0.12}s`;
+          btn.appendChild(puff);
+          setTimeout(() => puff.remove(), 1400);
+        }
+      }
+
+      function updateCandleUI() {
+        const litCount = candleStates.filter(Boolean).length;
+
+        if (litCount === 0) {
+          cakePrompt.textContent = "Wish made! Main-stage finale unlocked ✨";
+          cakeHint.textContent = "All 5 candles blown out";
+          wishBtn.textContent = "Relight Candles";
+
+          if (!finaleTriggered) {
+            finaleTriggered = true;
+            audio.playFinaleFanfare();
+            triggerGrandFinale();
+            setTimeout(() => {
+              dadNoteCard.classList.add("is-visible");
+            }, 450);
+          }
+        } else {
+          cakePrompt.textContent = "Tap each candle to blow it out — or make a wish!";
+          cakeHint.textContent = `${litCount} of 5 flames burning bright`;
+          wishBtn.textContent = "Make a Wish (Blow All)";
+        }
+      }
+
+      function extinguishCandle(idx) {
+        if (!candleStates[idx]) return;
+        candleStates[idx] = false;
+        const btn = candleBtns[idx];
+        btn.classList.add("is-out");
+        spawnSmokePuffs(btn);
+        audio.playCandlePuff();
+        updateCandleUI();
+      }
+
+      candleBtns.forEach((btn, idx) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          extinguishCandle(idx);
+        });
+      });
+
+      wishBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const anyLit = candleStates.some(Boolean);
+        if (anyLit) {
+          // Staggered blow-out cascade
+          let delay = 0;
+          candleStates.forEach((isLit, idx) => {
+            if (isLit) {
+              setTimeout(() => extinguishCandle(idx), delay);
+              delay += 120;
+            }
+          });
+        } else {
+          // Relight all candles
+          candleStates.fill(true);
+          candleBtns.forEach((btn) => btn.classList.remove("is-out"));
+          audio.playEasterEggChime();
+          updateCandleUI();
+        }
+      });
+
+      // 3. Stage-Deck Controls
+      muteBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const nextMuted = !audio.isMuted;
+        audio.setMuted(nextMuted);
+        muteBtn.setAttribute("aria-pressed", String(nextMuted));
+        muteBtn.classList.toggle("is-muted", nextMuted);
+        muteLabel.textContent = nextMuted ? "Unmute" : "Mute";
+        iconSoundOn.style.display = nextMuted ? "none" : "block";
+        iconSoundOff.style.display = nextMuted ? "block" : "none";
+      });
+
+      replayBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        audio.playHappyBirthday();
+        triggerShowBurst(vw * 0.5, vh * 0.25);
+      });
+
+      pyroBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        triggerShowBurst(vw * (0.25 + Math.random() * 0.5), vh * (0.18 + Math.random() * 0.25));
+      });
+
+      // 4. Tap anywhere on the night sky for instant pyrotechnics
+      document.addEventListener("click", (e) => {
+        if (!stageOpened) return;
+        if (e.target.closest("button, .egg-modal, .stage-deck")) return;
+        triggerShowBurst(e.clientX, e.clientY);
+      });
+
+      // 5. Easter Egg Wristband Modal
+      wristbandBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        audio.playEasterEggChime();
+        eggModalBackdrop.classList.add("is-open");
+      });
+
+      function closeEggModal() {
+        eggModalBackdrop.classList.remove("is-open");
+      }
+
+      eggCloseBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        closeEggModal();
+      });
+
+      eggModalBackdrop.addEventListener("click", (e) => {
+        if (e.target === eggModalBackdrop) closeEggModal();
+      });
+
+      // Start 60fps canvas loop on window load
+      window.addEventListener("load", () => {
+        resizeCanvas();
+        requestAnimationFrame(renderFX);
+      });
+    })();
+  </script>
+</body>
+</html>
